@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#080d18">
+    <meta name="description" content="P2P ASSISTANT - Centro inteligente de operaciones P2P">
+
+    <title>P2P ASSISTANT</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#080d18">  
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">P</div>
+
+            <div class="brand-text">
+                <h2>P2P <span>ASSISTANT</span></h2>
+                <small>SMART TRADING SYSTEM</small>
+            </div>
+        </div>
+
+        <div class="sidebar-label">MENÚ PRINCIPAL</div>
+
+        <nav class="navigation">
+
+            <button class="nav-item active" data-section="dashboard">
+                <span class="nav-icon">◈</span>
+                <span>Inicio</span>
+            </button>
+
+            <button class="nav-item" data-section="market">
+                <span class="nav-icon">⌁</span>
+                <span>Mercado P2P</span>
+            </button>
+
+            <button class="nav-item" data-section="ads">
+                <span class="nav-icon">▤</span>
+                <span>Mis anuncios</span>
+            </button>
+
+            <button class="nav-item" data-section="orders">
+                <span class="nav-icon">⇄</span>
+                <span>Operaciones</span>
+            </button>
+
+            <button class="nav-item" data-section="capital">
+                <span class="nav-icon">◉</span>
+                <span>Capital</span>
+            </button>
+
+            <button class="nav-item" data-section="statistics">
+                <span class="nav-icon">▥</span>
+                <span>Estadísticas</span>
+            </button>
+
+            <button class="nav-item" data-section="settings">
+                <span class="nav-icon">⚙</span>
+                <span>Configuración</span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="system-card">
+                <div class="system-card-top">
+                    <span class="status-dot"></span>
+                    <span>Sistema de demostración</span>
+                </div>
+
+                <small>Sin conexión con Binance</small>
+            </div>
+
+            <div class="sidebar-footer">
+                P2P ASSISTANT v0.1.0
+                <br>
+                <span>SMART FINANCIAL MANAGEMENT</span>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle" id="menuToggle">☰</button>
+
+                <div>
+                    <div class="breadcrumb">P2P ASSISTANT / <span id="breadcrumb">INICIO</span></div>
+                    <h1 id="pageTitle">Panel principal</h1>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="connection-status">
+                    <span class="status-dot"></span>
+                    <span>Modo demo</span>
+                </div>
+
+                <button class="icon-button" id="notificationButton" aria-label="Notificaciones">
+                    ♧
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="user-avatar">OB</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+
+        <section class="page-section active" id="dashboard">
+
+            <div class="welcome-section">
+
+                <div>
+                    <span class="eyebrow">CENTRO DE OPERACIONES</span>
+                    <h2>Bienvenido a <span>P2P ASSISTANT</span></h2>
+                    <p>Administra tu capital y supervisa tus operaciones desde un solo lugar.</p>
+                </div>
+
+                <div class="date-display" id="currentDate"></div>
+
+            </div>
+
+
+            <!-- BOT STATUS -->
+
+            <div class="bot-status-panel">
+
+                <div class="bot-status-info">
+
+                    <div class="bot-icon">✧</div>
+
+                    <div>
+                        <strong>Asistente P2P</strong>
+                        <p>Motor de operaciones en modo demostración.</p>
+                    </div>
+
+                </div>
+
+                <div class="bot-status-controls">
+
+                    <span class="mode-badge">DEMO</span>
+
+                    <span class="bot-status-text">
+                        <span class="status-dot"></span>
+                        Simulación activa
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- FINANCIAL CARDS -->
+
+            <div class="section-heading">
+                <div>
+                    <h3>Resumen financiero</h3>
+                    <p>Distribución de tu capital</p>
+                </div>
+
+                <span class="demo-label">DATOS DE EJEMPLO</span>
+            </div>
+
+
+            <div class="financial-grid">
+
+                <article class="financial-card total-card">
+
+                    <div class="card-top">
+                        <span>Capital total</span>
+                        <span class="card-icon">◈</span>
+                    </div>
+
+                    <div class="card-value">
+                        <strong id="totalCapital">$1,000.00</strong>
+                        <span>USDT</span>
+                    </div>
+
+                    <div class="card-footer">
+                        <span>Capital registrado</span>
+                    </div>
+
+                </article>
+
+
+                <article class="financial-card available-card">
+
+                    <div class="card-top">
+                        <span>Disponible para venta</span>
+                        <span class="card-icon">↗</span>
+                    </div>
+
+                    <div class="card-value">
+                        <strong id="availableCapital">$300.00</strong>
+                        <span>USDT</span>
+                    </div>
+
+                    <div class="card-footer positive">
+                        <span>Capital autorizado para P2P</span>
+                    </div>
+
+                </article>
+
+
+                <article class="financial-card reserve-card">
+
+                    <div class="card-top">
+                        <span>Reserva protegida</span>
+                        <span class="card-icon">◉</span>
+                    </div>
+
+                    <div class="card-value">
+                        <strong id="reserveCapital">$500.00</strong>
+                        <span>USDT</span>
+                    </div>
+
+                    <div class="card-footer">
+                        <span>Capital reservado</span>
+                    </div>
+
+                </article>
+
+
+                <article class="financial-card committed-card">
+
+                    <div class="card-top">
+                        <span>Capital comprometido</span>
+                        <span class="card-icon">⇄</span>
+                    </div>
+
+                    <div class="card-value">
+                        <strong id="committedCapital">$200.00</strong>
+                        <span>USDT</span>
+                    </div>
+
+                    <div class="card-footer warning">
+                        <span>Órdenes pendientes</span>
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <!-- PROFIT AND DISTRIBUTION -->
+
+            <div class="dashboard-grid">
+
+                <section class="panel profit-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h3>Rentabilidad</h3>
+                            <p>Evolución de ganancias</p>
+                        </div>
+
+                        <select id="profitPeriod" class="period-select">
+                            <option value="7">Últimos 7 días</option>
+                            <option value="30">Últimos 30 días</option>
+                            <option value="90">Últimos 90 días</option>
+                        </select>
+
+                    </div>
+
+                    <div class="profit-summary">
+
+                        <div>
+                            <strong id="totalProfit">$125.80</strong>
+                            <small>Ganancia acumulada</small>
+                        </div>
+
+                        <span class="profit-percentage">+12.58%</span>
+
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="profitChart"></canvas>
+                    </div>
+
+                </section>
+
+
+                <section class="panel distribution-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Distribución del capital</h3>
+                            <p>Composición del inventario</p>
+                        </div>
+                    </div>
+
+                    <div class="distribution-chart">
+                        <canvas id="distributionChart"></canvas>
+                        <div class="donut-center">
+                            <strong>1,000</strong>
+                            <small>USDT</small>
+                        </div>
+                    </div>
+
+                    <div class="distribution-legend">
+
+                        <div>
+                            <span class="legend-dot available-dot"></span>
+                            <span>Disponible</span>
+                            <strong>30%</strong>
+                        </div>
+
+                        <div>
+                            <span class="legend-dot reserve-dot"></span>
+                            <span>Reserva</span>
+                            <strong>50%</strong>
+                        </div>
+
+                        <div>
+                            <span class="legend-dot committed-dot"></span>
+                            <span>Comprometido</span>
+                            <strong>20%</strong>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- RECENT ACTIVITY -->
+
+            <section class="panel activity-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <h3>Actividad reciente</h3>
+                        <p>Últimos movimientos registrados</p>
+                    </div>
+
+                    <button class="text-button" data-go="orders">
+                        Ver operaciones →
+                    </button>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>OPERACIÓN</th>
+                                <th>TIPO</th>
+                                <th>MONTO</th>
+                                <th>FECHA</th>
+                                <th>ESTADO</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="activityTable">
+
+                            <tr>
+                                <td>#P2P-00125</td>
+                                <td>Venta USDT</td>
+                                <td>100.00 USDT</td>
+                                <td>Hoy</td>
+                                <td><span class="table-status completed">Completada</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>#P2P-00124</td>
+                                <td>Venta USDT</td>
+                                <td>50.00 USDT</td>
+                                <td>Hoy</td>
+                                <td><span class="table-status pending">Pendiente</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>#P2P-00123</td>
+                                <td>Venta USDT</td>
+                                <td>75.00 USDT</td>
+                                <td>Ayer</td>
+                                <td><span class="table-status completed">Completada</span></td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- EMERGENCY PANEL -->
+
+            <section class="emergency-panel">
+
+                <div>
+                    <strong>Control de emergencia</strong>
+                    <p>Detiene la autorización de nuevas operaciones.</p>
+                </div>
+
+                <button class="emergency-button" id="emergencyButton">
+                    PAUSAR OPERACIONES
+                </button>
+
+            </section>
+
+            <div class="demo-disclaimer">
+                ⚠ Esta versión utiliza datos ficticios. No representa saldos reales ni está conectada a Binance.
+            </div>
+
+        </section>
+
+
+        <!-- OTHER SECTIONS -->
+
+        <section class="page-section placeholder-section" id="market">
+            <div class="placeholder-icon">⌁</div>
+            <span class="eyebrow">ANÁLISIS DE MERCADO</span>
+            <h2>Mercado P2P</h2>
+            <p>Monitor de precios, competidores y oportunidades de mercado.</p>
+            <span class="coming-soon">MÓDULO EN DESARROLLO</span>
+        </section>
+
+
+        <section class="page-section placeholder-section" id="ads">
+            <div class="placeholder-icon">▤</div>
+            <span class="eyebrow">GESTIÓN COMERCIAL</span>
+            <h2>Mis anuncios</h2>
+            <p>Administración de anuncios, precios y límites de publicación.</p>
+            <span class="coming-soon">MÓDULO EN DESARROLLO</span>
+        </section>
+
+
+        <section class="page-section placeholder-section" id="orders">
+            <div class="placeholder-icon">⇄</div>
+            <span class="eyebrow">GESTIÓN DE OPERACIONES</span>
+            <h2>Operaciones</h2>
+            <p>Seguimiento de órdenes, compradores y pagos.</p>
+            <span class="coming-soon">MÓDULO EN DESARROLLO</span>
+        </section>
+
+
+        <section class="page-section placeholder-section" id="capital">
+            <div class="placeholder-icon">◉</div>
+            <span class="eyebrow">ADMINISTRACIÓN FINANCIERA</span>
+            <h2>Capital</h2>
+            <p>Control de inventario, reservas y capital comprometido.</p>
+            <span class="coming-soon">MÓDULO EN DESARROLLO</span>
+        </section>
+
+
+        <section class="page-section placeholder-section" id="statistics">
+            <div class="placeholder-icon">▥</div>
+            <span class="eyebrow">ANÁLISIS FINANCIERO</span>
+            <h2>Estadísticas</h2>
+            <p>Rentabilidad, márgenes, volumen operado e historial.</p>
+            <span class="coming-soon">MÓDULO EN DESARROLLO</span>
+        </section>
+
+
+        <section class="page-section placeholder-section" id="settings">
+            <div class="placeholder-icon">⚙</div>
+            <span class="eyebrow">CONFIGURACIÓN</span>
+            <h2>Configuración</h2>
+            <p>Personalización, conexiones, seguridad y modos de funcionamiento.</p>
+            <span class="coming-soon">MÓDULO EN DESARROLLO</span>
+        </section>
+
+
+        <footer class="main-footer">
+            P2P ASSISTANT © 2026 — SMART FINANCIAL MANAGEMENT
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- NOTIFICATION TOAST -->
+
+<div class="toast" id="toast"></div>
+
+
+<!-- EMERGENCY MODAL -->
+
+<div class="modal-overlay" id="emergencyModal">
+
+    <div class="modal">
+
+        <div class="modal-icon">!</div>
+
+        <h3>¿Pausar operaciones?</h3>
+
+        <p>Se detendrá la autorización de nuevas operaciones. Esta acción no cancela órdenes existentes.</p>
+
+        <div class="modal-actions">
+            <button class="cancel-button" id="cancelEmergency">Cancelar</button>
+            <button class="confirm-button" id="confirmEmergency">Confirmar</button>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
